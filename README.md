@@ -49,7 +49,13 @@ cd <your-repo-name>
 Personalize your LeetCode username, profile badge, and details in `README.md`.
 
 ### 4. Add your first solution
-Copy a starter template from `utils/` to the matching difficulty directory:
+Run the [scaffolding tool](utils/README.md#scaffold-a-file) to create `solutions/easy/0001-two-sum.py` with the problem header and today's date:
+
+```bash
+python utils/scaffold.py --id 1 --title "Two Sum" --difficulty easy --lang py
+```
+
+Or copy a starter template manually:
 ```bash
 # Example for a Python solution:
 cp utils/template.py solutions/easy/0001-two-sum.py
