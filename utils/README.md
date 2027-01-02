@@ -15,6 +15,18 @@ This directory contains starter templates and test harnesses to kickstart solvin
 
 ---
 
+## Scaffold a file
+
+From the repository root, run:
+
+```bash
+python utils/scaffold.py -i 1 -t "Two Sum" -d easy -l py
+```
+
+This creates `solutions/easy/0001-two-sum.py` from `template.py` and fills in the problem number, title and date. Use a positive ID and choose `easy`, `medium` or `hard`. The language choices come from the installed `template.<ext>` files (currently `py`, `cpp` and `java`). Run `python utils/scaffold.py --help` to list them.
+
+Existing files are protected by default. Add `--force` only to discard the existing contents and start over. The tool runs offline and generates no solution code.
+
 ## 🚀 How to Use
 
 1. **Copy a template** into the appropriate difficulty folder:
