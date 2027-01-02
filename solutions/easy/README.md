@@ -1,6 +1,6 @@
 # 🟢 Easy Solutions
 
-This section contains all the LeetCode problems classified as **Easy** that you have solved. 
+This section contains all the LeetCode problems classified as **Easy** that you have solved.
 Focus here is usually on basic data structures, fundamental logic, and getting comfortable with syntax.
 
 <br>

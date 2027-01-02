@@ -72,6 +72,17 @@ We actively look for contributions that enhance the functionality, flexibility, 
 
 ## Testing the README generator
 
+Install the project hooks from the repository root:
+
+```bash
+python -m pip install pre-commit
+pre-commit install
+pre-commit run --all-files
+```
+
+The hooks check file hygiene, YAML and Python style. If a formatting hook
+updates a file, review the change, stage it and run the checks again.
+
 From the repository root, install the test dependency and run pytest:
 
 ```bash

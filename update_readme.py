@@ -4,27 +4,29 @@ import re
 # Supported languages configuration
 # Priority order: C++ (1), Python (2), Rust (3), Java (4), etc.
 LANGUAGE_CONFIG = {
-    ".cpp":   {"name": "C++",        "icon": "⚙️", "order": 1},
-    ".cc":    {"name": "C++",        "icon": "⚙️", "order": 1},
-    ".cxx":   {"name": "C++",        "icon": "⚙️", "order": 1},
-    ".py":    {"name": "Python",     "icon": "🐍", "order": 2},
-    ".rs":    {"name": "Rust",       "icon": "🦀", "order": 3},
-    ".java":  {"name": "Java",       "icon": "☕", "order": 4},
-    ".c":     {"name": "C",          "icon": "🔤", "order": 5},
-    ".go":    {"name": "Go",         "icon": "🐹", "order": 6},
-    ".ts":    {"name": "TypeScript", "icon": "🔷", "order": 7},
-    ".js":    {"name": "JavaScript", "icon": "📜", "order": 8},
-    ".kt":    {"name": "Kotlin",     "icon": "🎯", "order": 9},
-    ".cs":    {"name": "C#",         "icon": "🟩", "order": 10},
-    ".swift": {"name": "Swift",      "icon": "🐦", "order": 11},
+    ".cpp": {"name": "C++", "icon": "⚙️", "order": 1},
+    ".cc": {"name": "C++", "icon": "⚙️", "order": 1},
+    ".cxx": {"name": "C++", "icon": "⚙️", "order": 1},
+    ".py": {"name": "Python", "icon": "🐍", "order": 2},
+    ".rs": {"name": "Rust", "icon": "🦀", "order": 3},
+    ".java": {"name": "Java", "icon": "☕", "order": 4},
+    ".c": {"name": "C", "icon": "🔤", "order": 5},
+    ".go": {"name": "Go", "icon": "🐹", "order": 6},
+    ".ts": {"name": "TypeScript", "icon": "🔷", "order": 7},
+    ".js": {"name": "JavaScript", "icon": "📜", "order": 8},
+    ".kt": {"name": "Kotlin", "icon": "🎯", "order": 9},
+    ".cs": {"name": "C#", "icon": "🟩", "order": 10},
+    ".swift": {"name": "Swift", "icon": "🐦", "order": 11},
 }
+
 
 def clean_complexity(raw_str):
     """Clean complexity string, removing comments and trailing markers."""
     if not raw_str:
         return "N/A"
-    cleaned = re.split(r'#|//|\*/', raw_str)[0].strip().rstrip('*').strip()
+    cleaned = re.split(r"#|//|\*/", raw_str)[0].strip().rstrip("*").strip()
     return cleaned if cleaned else "N/A"
+
 
 def parse_problems():
     """
@@ -58,7 +60,7 @@ def parse_problems():
 
             # Compute relative link from the difficulty README's location (solutions/<diff>/)
             diff_dir = os.path.join(path, diff)
-            rel_file_path = os.path.relpath(file_path, diff_dir).replace(os.sep, '/')
+            rel_file_path = os.path.relpath(file_path, diff_dir).replace(os.sep, "/")
             rel_link = f"./{rel_file_path}"
 
             # Read file docstrings
@@ -78,7 +80,7 @@ def parse_problems():
             if prob_match:
                 num = int(prob_match.group(1))
                 raw_title = prob_match.group(2)
-                title = re.split(r'#|//|\*/', raw_title)[0].rstrip('*').strip()
+                title = re.split(r"#|//|\*/", raw_title)[0].rstrip("*").strip()
 
             # Identify grouping key from base filename or problem number
             fn_match = re.match(r"^(\d+)-(.*)$", base_name)
@@ -109,7 +111,7 @@ def parse_problems():
                     "title": title,
                     "t_comp": t_comp,
                     "s_comp": s_comp,
-                    "solutions": []
+                    "solutions": [],
                 }
             else:
                 curr = problems_map[diff][problem_key]
@@ -126,12 +128,14 @@ def parse_problems():
             # Add solution if not already present
             existing_links = [s["link"] for s in problems_map[diff][problem_key]["solutions"]]
             if rel_link not in existing_links:
-                problems_map[diff][problem_key]["solutions"].append({
-                    "name": lang_info["name"],
-                    "icon": lang_info["icon"],
-                    "order": lang_info["order"],
-                    "link": rel_link
-                })
+                problems_map[diff][problem_key]["solutions"].append(
+                    {
+                        "name": lang_info["name"],
+                        "icon": lang_info["icon"],
+                        "order": lang_info["order"],
+                        "link": rel_link,
+                    }
+                )
 
     # Convert to sorted lists
     problems = {}
@@ -146,6 +150,7 @@ def parse_problems():
 
     return problems
 
+
 def generate_tables(problems):
     tables = {}
     for diff, probs in problems.items():
@@ -155,15 +160,18 @@ def generate_tables(problems):
 
         rows = [
             "| # | Title | Complexity (Time / Space) | Solutions |",
-            "|---|-------|---------------------------|-----------|"
+            "|---|-------|---------------------------|-----------|",
         ]
         for p in probs:
             sol_links = [f"[{s['icon']} {s['name']}]({s['link']})" for s in p["solutions"]]
             sol_str = " · ".join(sol_links) if sol_links else "N/A"
-            rows.append(f"| {p['num']} | **{p['title']}** | {p['t_comp']} / {p['s_comp']} | {sol_str} |")
+            rows.append(
+                f"| {p['num']} | **{p['title']}** | {p['t_comp']} / {p['s_comp']} | {sol_str} |"
+            )
 
         tables[diff] = "\n".join(rows)
     return tables
+
 
 def generate_stats(problems):
     easy_count = len(problems["easy"])
@@ -177,16 +185,17 @@ def generate_stats(problems):
         f"| 🟢 **Easy** | {easy_count} | [📁 Browse Easy](./solutions/easy/README.md) |",
         f"| 🟡 **Medium** | {medium_count} | [📁 Browse Medium](./solutions/medium/README.md) |",
         f"| 🔴 **Hard** | {hard_count} | [📁 Browse Hard](./solutions/hard/README.md) |",
-        f"| 🏆 **Total** | **{total}** | |"
+        f"| 🏆 **Total** | **{total}** | |",
     ]
     return "\n".join(rows)
+
 
 def update_file(file_path, start_marker, end_marker, replacement_content):
     if not os.path.exists(file_path):
         print(f"Error: {file_path} not found. Skipping.")
         return
 
-    with open(file_path, 'r', encoding='utf-8') as f:
+    with open(file_path, "r", encoding="utf-8") as f:
         content = f.read()
 
     if start_marker in content and end_marker in content:
@@ -194,11 +203,12 @@ def update_file(file_path, start_marker, end_marker, replacement_content):
         pattern = re.compile(rf"({start_marker}).*?({end_marker})", re.DOTALL)
         new_content = pattern.sub(rf"\1\n{replacement_content}\n\2", content)
 
-        with open(file_path, 'w', encoding='utf-8') as f:
+        with open(file_path, "w", encoding="utf-8") as f:
             f.write(new_content)
         print(f"Success: Updated {file_path}")
     else:
         print(f"Warning: Markers {start_marker} / {end_marker} not found in {file_path}.")
+
 
 def main():
     print("Starting README update process...")
@@ -211,11 +221,18 @@ def main():
     update_file("README.md", "<!-- STATS_START -->", "<!-- STATS_END -->", stats)
 
     # 2. Update sub-directory READMEs with their respective tables
-    update_file("solutions/easy/README.md",   "<!-- TABLE_START -->", "<!-- TABLE_END -->", tables["easy"])
-    update_file("solutions/medium/README.md", "<!-- TABLE_START -->", "<!-- TABLE_END -->", tables["medium"])
-    update_file("solutions/hard/README.md",   "<!-- TABLE_START -->", "<!-- TABLE_END -->", tables["hard"])
+    update_file(
+        "solutions/easy/README.md", "<!-- TABLE_START -->", "<!-- TABLE_END -->", tables["easy"]
+    )
+    update_file(
+        "solutions/medium/README.md", "<!-- TABLE_START -->", "<!-- TABLE_END -->", tables["medium"]
+    )
+    update_file(
+        "solutions/hard/README.md", "<!-- TABLE_START -->", "<!-- TABLE_END -->", tables["hard"]
+    )
 
     print("Process finished!")
+
 
 if __name__ == "__main__":
     main()

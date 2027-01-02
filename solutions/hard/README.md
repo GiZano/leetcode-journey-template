@@ -1,6 +1,6 @@
 # 🔴 Hard Solutions
 
-This section contains all the LeetCode problems classified as **Hard** that you have solved. 
+This section contains all the LeetCode problems classified as **Hard** that you have solved.
 Expect heavy dynamic programming, complex graphs, and advanced algorithmic thinking here.
 
 <br>

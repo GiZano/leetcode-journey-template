@@ -50,7 +50,7 @@ int main() {
             std::cout << "Test " << (i + 1) << ": PASSED\n";
             passed++;
         } else {
-            std::cout << "Test " << (i + 1) << ": FAILED (Expected: " 
+            std::cout << "Test " << (i + 1) << ": FAILED (Expected: "
                       << tc.expected << ", Got: " << actual << ")\n";
         }
     }
