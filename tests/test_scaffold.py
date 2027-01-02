@@ -18,7 +18,11 @@ def scaffold(tmp_path):
     def run(*args):
         return subprocess.run(
             [sys.executable, str(tools / "scaffold.py"), *args],
-            cwd=tools, capture_output=True, text=True, timeout=10, check=False,
+            cwd=tools,
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
         )
 
     return run
@@ -55,9 +59,14 @@ def test_new_template_is_discovered(scaffold, tmp_path):
     assert "// Date:" in text and "// Rust starter" in text
 
 
-@pytest.mark.parametrize("problem, title, lang", [
-    ("0", "Test", "py"), ("1", "...", "py"), ("1", "Test", "../unknown"),
-])
+@pytest.mark.parametrize(
+    "problem, title, lang",
+    [
+        ("0", "Test", "py"),
+        ("1", "...", "py"),
+        ("1", "Test", "../unknown"),
+    ],
+)
 def test_invalid_arguments_leave_no_file(scaffold, tmp_path, problem, title, lang):
     result = scaffold("-i", problem, "-t", title, "-d", "easy", "-l", lang)
     assert result.returncode == 2

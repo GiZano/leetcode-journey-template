@@ -35,7 +35,7 @@ def main():
             parser.error(f"{template.name} has no problem header")
         prefix = header.group(1)
         filled = f"{prefix}Problem: {args.id}. {title}\n{prefix}Date: {date.today().isoformat()}"
-        text = text[:header.start()] + filled + text[header.end():]
+        text = text[: header.start()] + filled + text[header.end() :]
 
         folder.mkdir(parents=True, exist_ok=True)
         if target.is_symlink():
